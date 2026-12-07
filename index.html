@@ -64,17 +64,13 @@
         map.on('load', function() {
 
             if (map.getLayer('building-3d')) map.removeLayer('building-3d');
-            map.addLayer({
-                id: 'custom-2d-buildings',
-                type: 'fill',
-                source: 'openmaptiles',
-                'source-layer': 'building',
-                minzoom: 13,
-                paint: {
-                    'fill-color': '#d9d9d9',
-                    'fill-outline-color': '#8c8c8c'
-                }
-            }, 'road_label');
+            if (map.getLayer('building')) {
+                map.setLayoutProperty('building', 'visibility', 'visible');
+                map.setPaintProperty('building', 'fill-color', '#d6d6d6');
+                map.setPaintProperty('building', 'fill-outline-color', '#8c8c8c');
+                map.setPaintProperty('building', 'fill-opacity', 1);
+            }
+
 
             
             let list = JSON.parse(localStorage.getItem('my_2d_labels')) || [];
