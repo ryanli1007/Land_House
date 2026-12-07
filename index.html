@@ -68,7 +68,7 @@
                 }
                 if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) {
                //     map.setLayoutProperty(layer.id, 'text-size', Math.round(18 * (window.devicePixelRatio || 1)));
-                    map.setLayoutProperty(layer.id, 'text-size', Math.max(18, Math.round(window.innerWidth / 120)));
+                    map.setLayoutProperty(layer.id, 'text-size', Math.max(14, Math.round(window.innerWidth / 120)));
                     map.setLayoutProperty(layer.id, 'text-allow-overlap', true);
                     map.setPaintProperty(layer.id, 'text-color', '#262626');
                     map.setPaintProperty(layer.id, 'text-halo-color', '#ffffff');
