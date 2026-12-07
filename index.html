@@ -53,7 +53,7 @@
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h + "maplibre-gl.css"; document.head.appendChild(l);
     const j = document.createElement("script"); j.src = h + "maplibre-gl.js";
     j.onload = function() {
-        const map = new maplibregl.Map({ container: 'map', style: s, center: [121.3855, 25.0415], zoom: 17, pitch: 0, dragRotate: false, pixelRatio: 2});
+        const map = new maplibregl.Map({ container: 'map', style: s, center: [121.3855, 25.0415], zoom: 17, pitch: 0, dragRotate: false});
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
         map.on('load', function() {
 
