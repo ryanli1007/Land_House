@@ -48,7 +48,8 @@
     <script>
 
           const h = "https://" + ["unpkg", "com"].join(".") + "/maplibre-gl@4.7.1/dist/";
-    const s = "https://" + ["tiles", "openfreemap", "org"].join(".") + "/styles/liberty";
+    const s = "https://" + ["tiles", "openfreemap", "org"].join(".") + "/styles/bright";
+        
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h + "maplibre-gl.css"; document.head.appendChild(l);
     const j = document.createElement("script"); j.src = h + "maplibre-gl.js";
     j.onload = function() {
