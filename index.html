@@ -66,6 +66,8 @@
                 try {
 
                     const url = "https://" + ["overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
+                    const res = await fetch(url);
+                    const data = await res.json();
                     
                     let res = await fetch(u1, { method: "POST", body: q }).catch(() => ({ ok: false }));
                     if (!res.ok) res = await fetch(u2, { method: "POST", body: q });
