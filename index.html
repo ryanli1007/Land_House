@@ -64,7 +64,11 @@
                 const b = map.getBounds();
                 const q = `[out:json][timeout:15];(way["building"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out body;>;out skel qt;`;
                 try {
-                    const res = await fetch("https://overpass-api.de", { method: "POST", body: q });
+
+                    const api = "https://" + ["overpass-api", "de"].join(".") + "/api/interpreter";
+                    const res = await fetch(api, { method: "POST", body: q });
+
+                    
                     const data = await res.json();
                     const nodes = {}; data.elements.forEach(e => { if (e.type === 'node') nodes[e.id] = [e.lon, e.lat]; });
                     const features = data.elements.filter(e => e.type === 'way' && e.nodes).map(w => ({ type: 'Feature', properties: w.tags || {}, geometry: { type: 'Polygon', coordinates: [w.nodes.map(id => nodes[id]).filter(Boolean)] } }));
