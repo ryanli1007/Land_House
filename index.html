@@ -65,14 +65,39 @@
             if (map.getLayer('building-3d')) {
                 map.removeLayer('building-3d');
             }
-                    map.on('load', function() {
-            if (map.getLayer('building-3d')) {
-                map.removeLayer('building-3d');
+            let list = JSON.parse(localStorage.getItem('my_2d_labels')) || [];
+            let markers = [];
+            function drawLabels() {
+                markers.forEach(m => m.remove());
+                markers = [];
+                list.forEach((item, idx) => {
+                    const el = document.createElement('div');
+                    el.className = 'community-label';
+                    el.innerHTML = item.text;
+                    el.onclick = function(ev) {
+                        ev.stopPropagation();
+                        const act = prompt("輸入新內容可「修改」，輸入「刪除」可移除：", item.text.replace("<br>", " "));
+                        if (act === null) return;
+                        if (act.trim() === "刪除") list.splice(idx, 1);
+                        else if (act.trim() !== "") list[idx].text = act.trim();
+                        localStorage.setItem('my_2d_labels', JSON.stringify(list));
+                        drawLabels();
+                    };
+                    markers.push(new maplibregl.Marker({ element: el }).setLngLat([item.lng, item.lat]).addTo(map));
+                });
             }
-            // ◀── 把上面那段 25 行程式碼貼在這裡！
+            drawLabels();
+            map.on('click', function(e) {
+                const name = prompt("請輸入「社區名稱」：");
+                if (!name || !name.trim()) return;
+                const lot = prompt("請輸入「段名與地號」（例如：善捷段44地號）：") || "";
+                const text = lot.trim() ? (name.trim() + "<br>" + lot.trim()) : name.trim();
+                list.push({ lng: e.lngLat.lng, lat: e.lngLat.lat, text: text });
+                localStorage.setItem('my_2d_labels', JSON.stringify(list));
+                drawLabels();
+            });
         });
 
-        });
     };
 
         document.body.appendChild(j);
