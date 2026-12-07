@@ -55,23 +55,11 @@
         const map = new maplibregl.Map({ container: 'map', style: s, center: [121.3855, 25.0415], zoom: 17, pitch: 0, dragRotate: false });
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
         map.on('load', function() {
-            if (map.getLayer('building-3d')) map.removeLayer('building-3d');
-            map.addSource('live-b', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-            map.addLayer({ id: 'live-b-fill', type: 'fill', source: 'live-b', paint: { 'fill-color': '#d6d6d6', 'fill-outline-color': '#757575', 'fill-opacity': 0.85 } });
-            map.addLayer({ id: 'live-b-txt', type: 'symbol', source: 'live-b', minzoom: 16, layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 12 }, paint: { 'text-color': '#222', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } });
-            async function loadB() {
-                if (map.getZoom() < 16) return;
-                const b = map.getBounds();
-                const q = `[out:json][timeout:15];(way["building"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out body;>;out skel qt;`;
-                try {
+            if (map.getLayer('building-3d')) {
+                map.setPaintProperty('building-3d', 'fill-extrusion-height', 0);
+                map.setPaintProperty('building-3d', 'fill-extrusion-color', '#d6d6d6');
+            }
 
-                    const url = "https://" + ["overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
-                    const res = await fetch(url);
-                    const data = await res.json();
-                    const nodes = {}; data.elements.forEach(e => { if (e.type === 'node') nodes[e.id] = [e.lon, e.lat]; });
-                    const features = data.elements.filter(e => e.type === 'way' && e.nodes).map(w => ({ type: 'Feature', properties: w.tags || {}, geometry: { type: 'Polygon', coordinates: [w.nodes.map(id => nodes[id]).filter(Boolean)] } }));
-                    map.getSource('live-b').setData({ type: 'FeatureCollection', features });
-                } catch (e) {}
             }
             map.on('moveend', loadB); loadB();
         });
