@@ -65,6 +65,13 @@
             if (map.getLayer('building-3d')) {
                 map.removeLayer('building-3d');
             }
+                    map.on('load', function() {
+            if (map.getLayer('building-3d')) {
+                map.removeLayer('building-3d');
+            }
+            // ◀── 把上面那段 25 行程式碼貼在這裡！
+        });
+
         });
     };
 
