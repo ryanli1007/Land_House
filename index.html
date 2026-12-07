@@ -72,8 +72,6 @@
                     let res = await fetch(u1, { method: "POST", body: q }).catch(() => ({ ok: false }));
                     if (!res.ok) res = await fetch(u2, { method: "POST", body: q });
                     
-                    const data = await res.json();
-                    const nodes = {}; data.elements.forEach(e => { if (e.type === 'node') nodes[e.id] = [e.lon, e.lat]; });
                     const features = data.elements.filter(e => e.type === 'way' && e.nodes).map(w => ({ type: 'Feature', properties: w.tags || {}, geometry: { type: 'Polygon', coordinates: [w.nodes.map(id => nodes[id]).filter(Boolean)] } }));
                     map.getSource('live-b').setData({ type: 'FeatureCollection', features });
                 } catch (e) {}
