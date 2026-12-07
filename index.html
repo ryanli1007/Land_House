@@ -65,9 +65,10 @@
                 const q = `[out:json][timeout:15];(way["building"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out body;>;out skel qt;`;
                 try {
 
-                    const api = "https://" + ["overpass-api", "de"].join(".") + "/api/interpreter";
-                    const res = await fetch(api, { method: "POST", body: q });
-
+                    const u1 = "https://" + ["overpass-api", "de"].join(".") + "/api/interpreter";
+                    const u2 = "https://" + ["overpass", "kumi", "systems"].join(".") + "/api/interpreter";
+                    let res = await fetch(u1, { method: "POST", body: q }).catch(() => ({ ok: false }));
+                    if (!res.ok) res = await fetch(u2, { method: "POST", body: q });
                     
                     const data = await res.json();
                     const nodes = {}; data.elements.forEach(e => { if (e.type === 'node') nodes[e.id] = [e.lon, e.lat]; });
