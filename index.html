@@ -56,9 +56,7 @@
         const map = new maplibregl.Map({ container: 'map', style: s, center: [121.3855, 25.0415], zoom: 17, pitch: 0, dragRotate: false });
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
         map.on('load', function() {
-            if (map.getLayer('building-3d')) {
-                map.setPaintProperty('building-3d', 'fill-extrusion-height', 0);
-                map.setPaintProperty('building-3d', 'fill-extrusion-color', '#d6d6d6');
+
             }
         });
     };
