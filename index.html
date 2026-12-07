@@ -66,6 +66,8 @@
                 } else if (layer.id.includes('park') || layer.id.includes('pitch') || layer.id.includes('landuse')) {
                     if (layer.type === 'fill') map.setPaintProperty(layer.id, 'fill-color', '#ececec');
                 }
+                if (layer.id.includes('transit') || layer.id.includes('poi')) { map.setLayoutProperty(layer.id, 'visibility', 'none'); return; }
+
                 if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) {
                     map.setLayoutProperty(layer.id, 'text-field', ['coalesce', ['get', 'name:zh'], ['get', 'name']]);
                //     map.setLayoutProperty(layer.id, 'text-size', Math.round(18 * (window.devicePixelRatio || 1)));
