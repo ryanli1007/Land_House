@@ -63,13 +63,22 @@
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
         map.on('load', function() {
 
-            if (map.getLayer('building-3d')) map.removeLayer('building-3d');
-            if (map.getLayer('building')) {
-                map.setLayoutProperty('building', 'visibility', 'visible');
-                map.setPaintProperty('building', 'fill-color', '#d6d6d6');
-                map.setPaintProperty('building', 'fill-outline-color', '#8c8c8c');
-                map.setPaintProperty('building', 'fill-opacity', 1);
+            const b3d = map.getLayer('building-3d');
+            if (b3d) {
+                map.addLayer({
+                    id: 'my-2d-buildings',
+                    type: 'fill',
+                    source: b3d.source,
+                    'source-layer': b3d.sourceLayer,
+                    paint: {
+                        'fill-color': '#d6d6d6',
+                        'fill-outline-color': '#757575',
+                        'fill-opacity': 0.9
+                    }
+                }, 'building-3d');
+                map.removeLayer('building-3d');
             }
+
 
 
             
