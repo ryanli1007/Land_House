@@ -67,7 +67,7 @@
                     if (layer.type === 'fill') map.setPaintProperty(layer.id, 'fill-color', '#ececec');
                 }
 
-                if (layer.id.includes('transit') || layer.id.includes('poi') || layer.id.includes('place')) { map.setLayoutProperty(layer.id, 'visibility', 'none'); return; }
+                if (layer.id.includes('transit') ) { map.setLayoutProperty(layer.id, 'visibility', 'none'); return; }
 
                 if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) {   
                     map.setLayoutProperty(layer.id, 'text-field', ['coalesce', ['get', 'name:zh'], ['get', 'name']]);
