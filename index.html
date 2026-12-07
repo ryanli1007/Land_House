@@ -69,9 +69,6 @@
                     const res = await fetch(url);
                     const data = await res.json();
                     
-                    let res = await fetch(u1, { method: "POST", body: q }).catch(() => ({ ok: false }));
-                    if (!res.ok) res = await fetch(u2, { method: "POST", body: q });
-                    
                     const features = data.elements.filter(e => e.type === 'way' && e.nodes).map(w => ({ type: 'Feature', properties: w.tags || {}, geometry: { type: 'Polygon', coordinates: [w.nodes.map(id => nodes[id]).filter(Boolean)] } }));
                     map.getSource('live-b').setData({ type: 'FeatureCollection', features });
                 } catch (e) {}
