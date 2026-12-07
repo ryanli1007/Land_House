@@ -53,7 +53,7 @@
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h + "maplibre-gl.css"; document.head.appendChild(l);
     const j = document.createElement("script"); j.src = h + "maplibre-gl.js";
     j.onload = function() {
-        const map = new maplibregl.Map({ container: 'map', style: s, center: [121.3855, 25.0415], zoom: 17, pitch: 0, dragRotate: false });
+        const map = new maplibregl.Map({ container: 'map', style: s, center: [121.3855, 25.0415], zoom: 17, pitch: 0, dragRotate: false, pixelRatio: 2});
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
         map.on('load', function() {
 
@@ -67,7 +67,7 @@
                     if (layer.type === 'fill') map.setPaintProperty(layer.id, 'fill-color', '#ececec');
                 }
                 if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) {
-                    map.setLayoutProperty(layer.id, 'text-size', 22);
+                    map.setLayoutProperty(layer.id, 'text-size', 18);
                     map.setLayoutProperty(layer.id, 'text-allow-overlap', true);
                     map.setPaintProperty(layer.id, 'text-color', '#262626');
                     map.setPaintProperty(layer.id, 'text-halo-color', '#ffffff');
