@@ -56,6 +56,25 @@
         const map = new maplibregl.Map({ container: 'map', style: s, center: [121.3855, 25.0415], zoom: 17, pitch: 0, dragRotate: false });
         map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
         map.on('load', function() {
+
+                map.getStyle().layers.forEach(layer => {
+                if (layer.id.includes('building')) {
+                    if (layer.type === 'fill') {
+                        map.setPaintProperty(layer.id, 'fill-color', '#d9d9d9');
+                        map.setPaintProperty(layer.id, 'fill-outline-color', '#737373');
+                    }
+                } else if (layer.id.includes('park') || layer.id.includes('pitch') || layer.id.includes('landuse')) {
+                    if (layer.type === 'fill') map.setPaintProperty(layer.id, 'fill-color', '#ececec');
+                }
+                if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) {
+                    map.setLayoutProperty(layer.id, 'text-size', 13);
+                    map.setPaintProperty(layer.id, 'text-color', '#262626');
+                    map.setPaintProperty(layer.id, 'text-halo-color', '#ffffff');
+                    map.setPaintProperty(layer.id, 'text-halo-width', 1.8);
+                }
+            });
+
+            
         });
     };
     document.body.appendChild(j);
