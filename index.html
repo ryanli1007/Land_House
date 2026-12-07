@@ -43,9 +43,16 @@
         }
     </style>
 </head>
-
-
-</script>
-
+<body>
+    <div id="map"></div>
+    <script>
+        const h = "https://" + ["unpkg", "com"].join(".") + "/maplibre-gl@4.7.1/dist/";
+        const s = "https://" + ["tiles", "openfreemap", "org"].join(".") + "/styles/liberty";
+        const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h + "maplibre-gl.css"; document.head.appendChild(l);
+        const j = document.createElement("script"); j.src = h + "maplibre-gl.js";
+        j.onload = function() { const map = new maplibregl.Map({ container: 'map', style: s, center: [121.3855, 25.0415], zoom: 16.5, pitch: 55 });
+                               map.addControl(new maplibregl.NavigationControl()); };
+        document.body.appendChild(j);
+    </script>
 </body>
 </html>
