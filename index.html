@@ -89,9 +89,11 @@
             async function loadNames() {
                 if (map.getZoom() < 15) return;
                 const b = map.getBounds();
-                const q = `[out:json][timeout:10];nwr["name"][!"highway"][!"bus"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out center;`;
-
-                const u = "https://" + ["lz4.overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
+                //const q = `[out:json][timeout:10];nwr["name"][!"highway"][!"bus"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out center;`;
+                //const u = "https://" + ["lz4.overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
+                const q = [out:json][timeout:25];nwr["name"][!"highway"]!"bus";out center;
+                const u = "https://" + ["overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
+                
                 try {
                     const d = await (await fetch(u)).json();
                     //const features = d.elements.filter(e => e.center && e.tags).map(e => ({ type: 'Feature', properties: { name: e.tags.name }, geometry: { type: 'Point', coordinates: [e.center.lon, e.center.lat] } }));
@@ -101,6 +103,35 @@
                 } catch (err) {}
             }
             map.on('moveend', loadNames); loadNames();
+
+let list = JSON.parse(localStorage.getItem('my_2d_labels')) || [];
+let markers = [];
+function drawLabels() {
+    markers.forEach(m => m.remove()); markers = [];
+    list.forEach((item, idx) => {
+        const el = document.createElement('div');
+        el.className = 'community-label'; el.innerHTML = item.text;
+        el.onclick = ev => {
+            ev.stopPropagation();
+            const act = prompt("修改內容（輸入「刪除」可移除）：", item.text.replace("<br>", " "));
+            if (act === null) return;
+            if (act.trim() === "刪除") list.splice(idx, 1);
+            else if (act.trim()) list[idx].text = act.trim();
+            localStorage.setItem('my_2d_labels', JSON.stringify(list)); drawLabels();
+        };
+        markers.push(new maplibregl.Marker({ element: el }).setLngLat([item.lng, item.lat]).addTo(map));
+    });
+}
+drawLabels();
+map.on('click', e => {
+    const name = prompt("請輸入「社區名稱」（例如：富宇上城）：");
+    if (!name || !name.trim()) return;
+    const lot = prompt("請輸入「段名與地號」（例如：善捷段44地號）：") || "";
+    list.push({ lng: e.lngLat.lng, lat: e.lngLat.lat, text: lot.trim() ? `${name.trim()}<br>${lot.trim()}` : name.trim() });
+    localStorage.setItem('my_2d_labels', JSON.stringify(list)); drawLabels();
+});
+
+            
             window.onresize = () => location.reload();
 
         });
