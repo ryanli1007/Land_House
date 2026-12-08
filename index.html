@@ -89,7 +89,7 @@
             async function loadNames() {
                 if (map.getZoom() < 15) return;
                 const b = map.getBounds();
-                const q = `[out:json][timeout:10];nwr["building"]["name"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out center;`;
+                const q = [out:json][timeout:10];nwr["name"][!"highway"]!"bus";out center;;
                 const u = "https://" + ["lz4.overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
                 try {
                     const d = await (await fetch(u)).json();
