@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A7 重劃區社區地圖 - 李世豪 0753</title>
+    <title>A7 重劃區社區地圖 - 李世豪 1100</title>
     <style>
         body { margin: 0; padding: 0; font-family: "Microsoft JhengHei", sans-serif; }
         #map { width: 100vw; height: 100vh; background: #e5e3df; }
@@ -89,7 +89,7 @@
             async function loadNames() {
                 if (map.getZoom() < 15) return;
                 const b = map.getBounds();
-                const q = `[out:json][timeout:10];way["building"]["name"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out center;`;
+                const q = `[out:json][timeout:10];nwr["building"]["name"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out center;`;
                 const u = "https://" + ["lz4.overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
                 try {
                     const d = await (await fetch(u)).json();
