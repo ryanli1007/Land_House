@@ -89,11 +89,14 @@
             async function loadNames() {
                 if (map.getZoom() < 15) return;
                 const b = map.getBounds();
-                const q = [out:json][timeout:10];nwr["name"][!"highway"]!"bus";out center;;
+                const q = `[out:json][timeout:10];nwr["name"][!"highway"][!"bus"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out center;`;
+
                 const u = "https://" + ["lz4.overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
                 try {
                     const d = await (await fetch(u)).json();
-                    const features = d.elements.filter(e => e.center && e.tags).map(e => ({ type: 'Feature', properties: { name: e.tags.name }, geometry: { type: 'Point', coordinates: [e.center.lon, e.center.lat] } }));
+                    //const features = d.elements.filter(e => e.center && e.tags).map(e => ({ type: 'Feature', properties: { name: e.tags.name }, geometry: { type: 'Point', coordinates: [e.center.lon, e.center.lat] } }));
+                    const features = d.elements.filter(e => e.tags && (e.center || e.lon)).map(e => ({ type: 'Feature', properties: { name: e.tags.name }, geometry: { type: 'Point', coordinates: [e.center ? e.center.lon : e.lon, e.center ? e.center.lat : e.lat] } }));
+
                     map.getSource('osm-names').setData({ type: 'FeatureCollection', features });
                 } catch (err) {}
             }
