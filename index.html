@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A7 重劃區社區地圖 - 李世豪 1228</title>
+    <title>A7 重劃區社區地圖 - 李世豪 0753</title>
     <style>
         body { margin: 0; padding: 0; font-family: "Microsoft JhengHei", sans-serif; }
         #map { width: 100vw; height: 100vh; background: #e5e3df; }
@@ -80,6 +80,23 @@
                     map.setPaintProperty(layer.id, 'text-color', '#262626');
                     map.setPaintProperty(layer.id, 'text-halo-color', '#ffffff');
                     map.setPaintProperty(layer.id, 'text-halo-width', 2.5);
+
+            map.addSource('osm-names', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+            map.addLayer({ id: 'osm-names-layer', type: 'symbol', source: 'osm-names', layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 13, 'text-max-width': 8 }, paint: { 'text-color': '#444444', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
+            async function loadNames() {
+                if (map.getZoom() < 15) return;
+                const b = map.getBounds();
+                const q = `[out:json][timeout:10];way["building"]["name"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out center;`;
+                const u = "https://" + ["lz4.overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
+                try {
+                    const d = await (await fetch(u)).json();
+                    const features = d.elements.filter(e => e.center && e.tags).map(e => ({ type: 'Feature', properties: { name: e.tags.name }, geometry: { type: 'Point', coordinates: [e.center.lon, e.center.lat] } }));
+                    map.getSource('osm-names').setData({ type: 'FeatureCollection', features });
+                } catch (err) {}
+            }
+            map.on('moveend', loadNames); loadNames();
+
+                    
                 }
                 window.onresize = () => location.reload();
 
