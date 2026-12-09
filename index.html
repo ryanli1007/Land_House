@@ -144,11 +144,23 @@ function drawLabels() {
 }
 drawLabels();
 map.on('click', e => {
-    const name = prompt("請輸入「社區名稱」（例如：富宇上城）：");
-    if (!name || !name.trim()) return;
-    const lot = prompt("請輸入「段名與地號」（例如：善捷段44地號）：") || "";
-    list.push({ lng: e.lngLat.lng, lat: e.lngLat.lat, text: lot.trim() ? `${name.trim()}<br>${lot.trim()}` : name.trim() });
-    localStorage.setItem('my_2d_labels', JSON.stringify(list)); drawLabels();
+    
+    document.getElementById('drawBtn').onclick = () => {
+    drawing = !drawing; pts = [];
+    document.getElementById('drawBtn').innerText = drawing ? '❌ 取消畫圖' : '✏️ 畫地號基地';
+    document.getElementById('formBox').style.display = drawing ? 'block' : 'none';
+};
+    
+map.on('click', e => {
+    if (!drawing) return;
+    pts.push([e.lngLat.lng, e.lngLat.lat]);
+    const preview = pts.length > 2 ? [{ type: 'Feature', properties: { color: '#fdd835' }, geometry: { type: 'Polygon', coordinates: [[...pts, pts[0]]] } }] : [];
+    map.getSource('polys').setData({ type: 'FeatureCollection', features: [...polys, ...preview] });
+});
+
+
+
+    
 });
 
             
