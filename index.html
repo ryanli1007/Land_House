@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A7 重劃區社區地圖 - 李世豪 1100</title>
+    <title>A7 重劃區社區地圖 - 李世豪 1116</title>
     <style>
         body { margin: 0; padding: 0; font-family: "Microsoft JhengHei", sans-serif; }
         #map { width: 100vw; height: 100vh; background: #e5e3df; }
@@ -45,6 +45,12 @@
 </head>
 <body>
     <div id="map"></div>
+
+    <div style="position:absolute;top:15px;left:15px;z-index:1000;">
+    <button id="drawBtn" style="font-size:15px;padding:8px 14px;box-shadow:0 2px 6px rgba(0,0,0,0.3);">✏️ 畫地號基地</button>
+    </div>
+
+    
     <script>
 
           const h = "https://" + ["unpkg", "com"].join(".") + "/maplibre-gl@4.7.1/dist/";
@@ -105,6 +111,14 @@
 
 let list = JSON.parse(localStorage.getItem('my_2d_labels')) || [];
 let markers = [];
+
+let polys = JSON.parse(localStorage.getItem('my_2d_polys')) || [];
+let pts = [], drawing = false;
+map.addSource('polys', { type: 'geojson', data: { type: 'FeatureCollection', features: polys } });
+map.addLayer({ id: 'polys-fill', type: 'fill', source: 'polys', paint: { 'fill-color': ['get', 'color'], 'fill-opacity': 0.35 } });
+map.addLayer({ id: 'polys-line', type: 'line', source: 'polys', paint: { 'line-color': '#d32f2f', 'line-width': 2.5 } });
+const colors = ['#e53935', '#1e88e5', '#43a047', '#fb8c00', '#8e24aa', '#00acc1'];
+            
 function drawLabels() {
     markers.forEach(m => m.remove()); markers = [];
     list.forEach((item, idx) => {
