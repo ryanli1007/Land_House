@@ -158,7 +158,19 @@ map.on('click', e => {
     map.getSource('polys').setData({ type: 'FeatureCollection', features: [...polys, ...preview] });
 });
 
+document.getElementById('savePolyBtn').onclick = () => {
+    if (pts.length < 3) return alert('請至少在地圖上點選 3 個轉角！');
+    const c = pts.reduce((a, b) => [a[0] + b[0] / pts.length, a[1] + b[1] / pts.length], [0, 0]);
+    const txt = `${fName.value} (${fLot.value})<br>${fUnits.value} / ${fFloors.value}`;
 
+    polys.push({ type: 'Feature', properties: { color: colors[polys.length % 6] }, geometry: { type: 'Polygon', coordinates: [[...pts, pts[0]]] } });
+    list.push({ lng: c[0], lat: c[1], text: txt });
+    localStorage['my_2d_polys'] = JSON.stringify(polys); localStorage['my_2d_labels'] = JSON.stringify(list);
+    map.getSource('polys').setData({ type: 'FeatureCollection', features: polys });
+    drawLabels(); document.getElementById('drawBtn').click();
+};
+
+    
 
     
 });
