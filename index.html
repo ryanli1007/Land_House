@@ -65,7 +65,7 @@
     
     <script>
 
-          const h = "https://" + ["unpkg", "com"].join(".") + "/maplibre-gl@4.7.1/dist/";
+    const h = "https://" + ["unpkg", "com"].join(".") + "/maplibre-gl@4.7.1/dist/";
     const s = "https://" + ["tiles", "openfreemap", "org"].join(".") + "/styles/bright";
         
     const l = document.createElement("link"); l.rel = "stylesheet"; l.href = h + "maplibre-gl.css"; document.head.appendChild(l);
@@ -90,8 +90,8 @@
                     
                 if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) {   
                     map.setLayoutProperty(layer.id, 'text-field', ['coalesce', ['get', 'name:zh'], ['get', 'name']]);
-                    map.setLayoutProperty(layer.id, 'text-size', Math.round(18 * (window.devicePixelRatio || 1)));
-               //     map.setLayoutProperty(layer.id, 'text-size', Math.max(14, Math.round(window.innerWidth / 120)));
+               //     map.setLayoutProperty(layer.id, 'text-size', Math.round(18 * (window.devicePixelRatio || 1)));
+                    map.setLayoutProperty(layer.id, 'text-size', Math.max(14, Math.round(window.innerWidth / 120)));
                     map.setLayoutProperty(layer.id, 'text-allow-overlap', false);
                     map.setLayoutProperty(layer.id, 'symbol-spacing', 800);
                     map.setLayoutProperty(layer.id, 'text-padding', 4);
@@ -103,12 +103,12 @@
     
 
             map.addSource('osm-names', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-            map.addLayer({ id: 'osm-names-layer', type: 'symbol', source: 'osm-names', layout: { 'text-field': ['get', 'name'], 'text-size': Math.max(14, Math.round(window.innerWidth / 120)), 'text-max-width': 8, 'text-allow-overlap': true }, paint: { 'text-color': '#444444', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
+            map.addLayer({ id: 'osm-names-layer', type: 'symbol', source: 'osm-names', layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': Math.max(14, Math.round(window.innerWidth / 120)), 'text-max-width': 8, 'text-allow-overlap': true }, paint: { 'text-color': '#444444', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
             async function loadNames() {
                 if (map.getZoom() < 15) return;
                 const b = map.getBounds();
-                const q = `[out:json][timeout:25];(way["name"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});relation["name"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out center;`;
-                // const q = `[out:json][timeout:25];nwr["name"][!"highway"][!"bus"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out center;`;
+                // const q = `[out:json][timeout:25];(way["name"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});relation["name"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out center;`;
+                 const q = `[out:json][timeout:25];nwr["name"][!"highway"][!"bus"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});out center;`;
                 // const u = "https://" + ["lz4.overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
                 const u = "https://" + ["overpass-api", "de"].join(".") + "/api/interpreter?data=" + encodeURIComponent(q);
                 
