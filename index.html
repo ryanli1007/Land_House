@@ -90,8 +90,8 @@
                     
                 if (layer.type === 'symbol' && layer.layout && layer.layout['text-field']) {   
                     map.setLayoutProperty(layer.id, 'text-field', ['coalesce', ['get', 'name:zh'], ['get', 'name']]);
-               //     map.setLayoutProperty(layer.id, 'text-size', Math.round(18 * (window.devicePixelRatio || 1)));
-                    map.setLayoutProperty(layer.id, 'text-size', Math.max(14, Math.round(window.innerWidth / 120)));
+                    map.setLayoutProperty(layer.id, 'text-size', Math.round(18 * (window.devicePixelRatio || 1)));
+               //     map.setLayoutProperty(layer.id, 'text-size', Math.max(14, Math.round(window.innerWidth / 120)));
                     map.setLayoutProperty(layer.id, 'text-allow-overlap', false);
                     map.setLayoutProperty(layer.id, 'symbol-spacing', 800);
                     map.setLayoutProperty(layer.id, 'text-padding', 4);
