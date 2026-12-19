@@ -158,7 +158,8 @@ drawLabels();
 
 map.on('click', 'polys-fill', e => {
     if (drawing || !confirm('確定要刪除此紅色區塊嗎？')) return;
-    const i = polys.findIndex(p => JSON.stringify(p.geometry) === JSON.stringify(e.features[0].geometry));
+    const i = polys.findIndex(p => Math.abs(p.geometry.coordinates[0][0][0] - e.features[0].geometry.coordinates[0][0][0]) < 0.0001);
+    // const i = polys.findIndex(p => JSON.stringify(p.geometry) === JSON.stringify(e.features[0].geometry));
     if (i > -1) { polys.splice(i, 1); localStorage['my_2d_polys'] = JSON.stringify(polys); map.getSource('polys').setData({ type: 'FeatureCollection', features: polys }); }
 });
 
