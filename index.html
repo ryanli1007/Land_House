@@ -103,7 +103,7 @@
     
 
             map.addSource('osm-names', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-            map.addLayer({ id: 'osm-names-layer', type: 'symbol', source: 'osm-names', layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'],'text-size': Math.max(14, Math.round(window.innerWidth / 120)), 'text-max-width': 8, 'text-allow-overlap': true }, paint: { 'text-color': '#444444', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
+            map.addLayer({ id: 'osm-names-layer', type: 'symbol', source: 'osm-names', layout: { 'text-field': ['get', 'name'], 'text-size': Math.max(14, Math.round(window.innerWidth / 120)), 'text-max-width': 8, 'text-allow-overlap': true }, paint: { 'text-color': '#444444', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } });
             async function loadNames() {
                 if (map.getZoom() < 15) return;
                 const b = map.getBounds();
